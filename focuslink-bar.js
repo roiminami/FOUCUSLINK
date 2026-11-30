@@ -3,7 +3,6 @@
   const FOCUSLINK_HOME = 'https://focuslink.minami.ac.cn/';
   const FOCUSLINK_NOTICE = 'SYS.UPDATE // 応用情報(AP)・TOEICポータル稼働中';
   const BAR_HEIGHT = 38;
-  // wip: true 表示该站点/模块尚未开发，点击会弹出提示而不跳转
   const FOCUSLINK_SITES = [
     { name: 'Portal',     url: 'https://focuslink.minami.ac.cn/', match: 'focuslink.',   wip: false, icon: '⚡' },
     { name: '応用情報',   url: 'https://ipa.minami.ac.cn/ap',     match: '/ap',          wip: false, icon: '💻' },
