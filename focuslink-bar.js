@@ -334,10 +334,8 @@
     if (!document.body) return;
     const h = getActualBarHeight();
 
-    const currentPaddingTop = parseFloat(window.getComputedStyle(document.body).paddingTop) || 0;
-    if (currentPaddingTop < h) {
-      document.body.style.setProperty('padding-top', `${h}px`, 'important');
-    }
+    // 每次同步都强制保证 body 顶部留出至少 h px，防止被其他样式或状态切换覆盖
+    document.body.style.setProperty('padding-top', `${h}px`, 'important');
 
     const candidates = document.querySelectorAll(
       'header, nav, [class*="header"], [class*="navbar"], [class*="nav-bar"], [class*="top-bar"], [class*="Nav"], [class*="Header"]'
@@ -387,6 +385,11 @@
     mountBar();
   }
 
+  let scrollTimer = null;
   window.addEventListener('load', applyTopOffset);
   window.addEventListener('resize', applyTopOffset);
+  window.addEventListener('scroll', () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(applyTopOffset, 60);
+  }, { passive: true });
 })();
