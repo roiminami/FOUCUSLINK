@@ -49,7 +49,7 @@
     .fl-inner {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 0 12px;
       height: ${BAR_HEIGHT}px;
       min-height: ${BAR_HEIGHT}px;
       max-height: ${BAR_HEIGHT}px;
@@ -57,25 +57,26 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: nowrap;
-      gap: 12px;
+      gap: 8px;
       min-width: 0;
     }
     .fl-left {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
+      min-width: 0;
     }
     .fl-brand {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       color: #ffffff;
       text-decoration: none;
       font-weight: 900;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      font-size: 12px;
+      font-size: 11px;
       outline: none;
       white-space: nowrap;
     }
@@ -83,8 +84,8 @@
       color: #00f0ff;
     }
     .fl-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       background: #00f0ff;
       box-shadow: 0 0 10px #00f0ff;
       display: inline-block;
@@ -98,20 +99,23 @@
     .fl-wip-banner {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
+      gap: 4px;
+      padding: 3px 6px;
       background: rgba(255, 0, 85, 0.12);
       border: 1px solid rgba(255, 0, 85, 0.45);
       color: #ff6b9d;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 260px;
     }
     .fl-right-group {
       display: flex;
       align-items: center;
       flex-wrap: nowrap;
-      gap: 8px;
+      gap: 6px;
       min-width: 0;
       flex: 1 1 auto;
       justify-content: flex-end;
@@ -120,7 +124,7 @@
       display: flex;
       align-items: center;
       flex-wrap: nowrap;
-      gap: 4px;
+      gap: 3px;
       overflow-x: auto;
       white-space: nowrap;
       scrollbar-width: none;
@@ -133,12 +137,12 @@
     .fl-link {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 5px 9px;
+      gap: 3px;
+      padding: 4px 7px;
       color: #cbd5e1;
       text-decoration: none;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 10.5px;
       white-space: nowrap;
       transition: all 0.18s ease;
       border: 1px solid transparent;
@@ -166,8 +170,8 @@
       border-color: rgba(255, 0, 85, 0.3);
     }
     .fl-tag {
-      font-size: 9px;
-      padding: 1px 4px;
+      font-size: 8.5px;
+      padding: 1px 3px;
       background: rgba(255, 0, 85, 0.15);
       color: #ff6b9d;
       border: 1px solid rgba(255, 0, 85, 0.35);
@@ -176,7 +180,7 @@
       display: none;
       align-items: center;
       gap: 4px;
-      padding: 4px 8px;
+      padding: 4px 7px;
       background: rgba(255, 230, 0, 0.1);
       border: 1px solid rgba(255, 230, 0, 0.45);
       color: #ffe600;
@@ -185,8 +189,17 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    @media (min-width: 960px) {
+    @media (min-width: 1120px) {
       .fl-badge-cert { display: inline-flex; }
+    }
+    @media (max-width: 1020px) {
+      .fl-wip-banner {
+        max-width: 150px;
+      }
+      .fl-link {
+        padding: 3px 5px;
+        font-size: 10px;
+      }
     }
     @media (max-width: 820px) {
       .fl-wip-banner,
@@ -196,22 +209,22 @@
       }
       .fl-inner {
         padding: 0 6px !important;
-        gap: 4px !important;
+        gap: 3px !important;
       }
       .fl-left {
-        gap: 4px !important;
+        gap: 3px !important;
       }
       .fl-brand {
-        font-size: 10px !important;
-        letter-spacing: 0.02em !important;
-        gap: 4px !important;
+        font-size: 9.5px !important;
+        letter-spacing: 0.01em !important;
+        gap: 3px !important;
       }
       .fl-nav {
-        gap: 2px !important;
+        gap: 1px !important;
       }
       .fl-link {
-        padding: 3px 5px !important;
-        font-size: 9.5px !important;
+        padding: 3px 4px !important;
+        font-size: 9px !important;
         gap: 2px !important;
       }
     }
@@ -220,8 +233,8 @@
         display: none;
       }
       .fl-link {
-        padding: 3px 4px !important;
-        font-size: 9px !important;
+        padding: 3px 3px !important;
+        font-size: 8.5px !important;
       }
     }
     #fl-toast {
