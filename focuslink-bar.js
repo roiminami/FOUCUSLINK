@@ -189,23 +189,39 @@
         max-height: ${BAR_HEIGHT}px !important;
         flex-wrap: nowrap !important;
         overflow: hidden !important;
-        padding-left: 8px !important;
-        padding-right: 8px !important;
-        gap: 6px !important;
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+        gap: 4px !important;
       }
       .fl-wip-banner,
-      .fl-badge-cert {
+      .fl-badge-cert,
+      .fl-tag {
         display: none !important;
       }
+      .fl-left {
+        gap: 4px !important;
+      }
       .fl-brand {
-        font-size: 11px !important;
-        letter-spacing: 0.04em !important;
-        gap: 5px !important;
+        font-size: 10px !important;
+        letter-spacing: 0.02em !important;
+        gap: 4px !important;
+      }
+      .fl-nav {
+        gap: 2px !important;
       }
       .fl-link {
-        padding: 4px 6px !important;
-        font-size: 10px !important;
-        gap: 3px !important;
+        padding: 3px 5px !important;
+        font-size: 9.5px !important;
+        gap: 2px !important;
+      }
+    }
+    @media (max-width: 420px) {
+      .fl-brand-text {
+        display: none;
+      }
+      .fl-link {
+        padding: 3px 4px !important;
+        font-size: 9px !important;
       }
     }
     #fl-toast {
@@ -267,9 +283,9 @@
     <div id="focuslink-global-bar">
       <div class="fl-inner">
         <div class="fl-left">
-          <a href="${FOCUSLINK_HOME}" class="fl-brand">
+          <a href="${FOCUSLINK_HOME}" class="fl-brand" title="FocusLink">
             <span class="fl-dot"></span>
-            <span>FocusLink</span>
+            <span class="fl-brand-text">FocusLink</span>
           </a>
           ${noticeHtml}
         </div>
