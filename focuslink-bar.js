@@ -40,6 +40,7 @@
       left: 0;
       z-index: 99999;
       box-shadow: 0 4px 24px rgba(0, 240, 255, 0.08);
+      overflow: hidden;
     }
     #focuslink-global-bar * {
       box-sizing: border-box;
@@ -54,6 +55,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: nowrap;
       gap: 12px;
     }
     .fl-left {
@@ -103,12 +105,15 @@
     .fl-right-group {
       display: flex;
       align-items: center;
+      flex-wrap: nowrap;
       gap: 10px;
       overflow: hidden;
+      min-width: 0;
     }
     .fl-nav {
       display: flex;
       align-items: center;
+      flex-wrap: nowrap;
       gap: 5px;
       overflow-x: auto;
       white-space: nowrap;
@@ -131,6 +136,7 @@
       transition: all 0.18s ease;
       border: 1px solid transparent;
       outline: none;
+      flex-shrink: 0;
     }
     .fl-link:hover {
       color: #00f0ff;
@@ -170,12 +176,37 @@
       font-size: 10px;
       font-weight: 800;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     @media (min-width: 900px) {
       .fl-badge-cert { display: inline-flex; }
     }
-    @media (max-width: 640px) {
-      .fl-wip-banner { display: none; }
+    @media (max-width: 768px) {
+      #focuslink-global-bar,
+      .fl-inner {
+        height: ${BAR_HEIGHT}px !important;
+        min-height: ${BAR_HEIGHT}px !important;
+        max-height: ${BAR_HEIGHT}px !important;
+        flex-wrap: nowrap !important;
+        overflow: hidden !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        gap: 6px !important;
+      }
+      .fl-wip-banner,
+      .fl-badge-cert {
+        display: none !important;
+      }
+      .fl-brand {
+        font-size: 11px !important;
+        letter-spacing: 0.04em !important;
+        gap: 5px !important;
+      }
+      .fl-link {
+        padding: 4px 6px !important;
+        font-size: 10px !important;
+        gap: 3px !important;
+      }
     }
     #fl-toast {
       position: fixed;
@@ -301,7 +332,6 @@
 
       const cs = window.getComputedStyle(el);
       if (cs.display === 'none' || cs.visibility === 'hidden') return;
-      // 跳过自带 transform 位移的元素，避免破坏垂直居中导致局部错位
       if (cs.transform && cs.transform !== 'none') return;
 
       const rect = el.getBoundingClientRect();
