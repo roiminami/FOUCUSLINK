@@ -2,6 +2,7 @@
   // ================= 1. 统一配置区 =================
   const FOCUSLINK_HOME = 'https://focuslink.minami.ac.cn/';
   const FOCUSLINK_NOTICE = 'SYS.UPDATE // 応用情報(AP)・TOEICポータル稼働中';
+  const BAR_HEIGHT = 38;
   // wip: true 表示该站点/模块尚未开发，点击会弹出提示而不跳转
   const FOCUSLINK_SITES = [
     { name: 'Portal',     url: 'https://focuslink.minami.ac.cn/', match: 'focuslink.',   wip: false, icon: '⚡' },
@@ -30,9 +31,11 @@
       line-height: 1;
       user-select: none;
       width: 100%;
+      height: ${BAR_HEIGHT}px;
       box-sizing: border-box;
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
       z-index: 99999;
       box-shadow: 0 4px 24px rgba(0, 240, 255, 0.08);
     }
@@ -43,7 +46,7 @@
       max-width: 1280px;
       margin: 0 auto;
       padding: 0 16px;
-      height: 38px;
+      height: ${BAR_HEIGHT}px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -255,6 +258,14 @@
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
   }
 
+  function applyTopOffset() {
+    if (!document.body) return;
+    const currentPaddingTop = parseFloat(window.getComputedStyle(document.body).paddingTop) || 0;
+    if (currentPaddingTop < BAR_HEIGHT) {
+      document.body.style.paddingTop = `${BAR_HEIGHT}px`;
+    }
+  }
+
   function mountBar() {
     if (document.getElementById('focuslink-global-bar')) return;
     const target = document.getElementById('focuslink-bar-root');
@@ -262,7 +273,11 @@
       target.innerHTML = barHtml;
     } else if (document.body) {
       document.body.insertAdjacentHTML('afterbegin', barHtml);
+    } else {
+      return;
     }
+
+    applyTopOffset();
 
     const bar = document.getElementById('focuslink-global-bar');
     if (bar) {
@@ -282,4 +297,5 @@
   } else {
     mountBar();
   }
+  window.addEventListener('load', applyTopOffset);
 })();
