@@ -265,13 +265,14 @@
       document.body.style.paddingTop = `${BAR_HEIGHT}px`;
     }
 
-  document.querySelectorAll('header, nav, [class*="header"], [class*="navbar"], [class*="nav"]').forEach((el) => {
-    if (el.id === 'focuslink-global-bar' || el.closest('#focuslink-global-bar')) return;
-    const cs = window.getComputedStyle(el);
-    if ((cs.position === 'fixed' || cs.position === 'sticky') && (cs.top === '0px' || parseFloat(cs.top) === 0)) {
-      el.style.setProperty('top', `${BAR_HEIGHT}px`, 'important');
-    }
-  });
+    document.querySelectorAll('header, nav, [class*="header"], [class*="navbar"], [class*="nav"]').forEach((el) => {
+      if (el.id === 'focuslink-global-bar' || el.closest('#focuslink-global-bar')) return;
+      const cs = window.getComputedStyle(el);
+      if ((cs.position === 'fixed' || cs.position === 'sticky') && (cs.top === '0px' || parseFloat(cs.top) === 0)) {
+        el.style.setProperty('top', `${BAR_HEIGHT}px`, 'important');
+      }
+    });
+  }
 
   function mountBar() {
     if (document.getElementById('focuslink-global-bar')) return;
