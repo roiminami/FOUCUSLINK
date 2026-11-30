@@ -277,25 +277,33 @@
       return;
     }
 
-    applyTopOffset();
-
-    const bar = document.getElementById('focuslink-global-bar');
-    if (bar) {
-      bar.addEventListener('click', (e) => {
-        const wipLink = e.target.closest('.fl-link.is-wip');
-        if (wipLink) {
-          e.preventDefault();
-          const name = wipLink.getAttribute('data-wip-name') || 'このモジュール';
-          showToast(`[DEV_LOCK] 「${name}」モジュールは現在構築中です`);
-        }
-      });
+function applyTopOffset() {
+    if (!document.body) return;
+    const currentPaddingTop = parseFloat(window.getComputedStyle(document.body).paddingTop) || 0;
+    if (currentPaddingTop < BAR_HEIGHT) {
+      document.body.style.paddingTop = `${BAR_HEIGHT}px`;
     }
-  }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountBar);
-  } else {
-    mountBar();
+    const candidates = document.querySelectorAll(
+      'header, nav, [class*="header"], [class*="navbar"], [class*="nav-bar"], [class*="top-bar"]'
+    );
+    candidates.forEach((el) => {
+      if (el.id === 'focuslink-global-bar' || el.closest('#focuslink-global-bar')) return;
+      const cs = window.getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+
+      // 如果位于页面顶部区域且被隐藏（display: none / visibility: hidden / opacity: 0），尝试让它显示并挪到 FocusLink 顶栏下方
+      const isTopArea = rect.top <= 120 && rect.height >= 0;
+      const isHidden = cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0;
+
+      if (isTopArea && isHidden) {
+        el.style.setProperty('display', 'flex', 'important');
+        el.style.setProperty('visibility', 'visible', 'important');
+        el.style.setProperty('opacity', '1', 'important');
+      }
+
+      if ((cs.position === 'fixed' || cs.position === 'sticky') && (cs.top === '0px' || parseFloat(cs.top) === 0)) {
+        el.style.setProperty('top', `${BAR_HEIGHT}px`, 'important');
+      }
+    });
   }
-  window.addEventListener('load', applyTopOffset);
-})();
