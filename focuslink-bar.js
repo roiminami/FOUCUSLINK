@@ -38,6 +38,7 @@
       position: fixed;
       top: 0;
       left: 0;
+      right: 0;
       z-index: 99999;
       box-shadow: 0 4px 24px rgba(0, 240, 255, 0.08);
       overflow: hidden;
@@ -57,24 +58,26 @@
       justify-content: space-between;
       flex-wrap: nowrap;
       gap: 12px;
+      min-width: 0;
     }
     .fl-left {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
     .fl-brand {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       color: #ffffff;
       text-decoration: none;
       font-weight: 900;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       font-size: 12px;
       outline: none;
+      white-space: nowrap;
     }
     .fl-brand:hover {
       color: #00f0ff;
@@ -86,6 +89,7 @@
       box-shadow: 0 0 10px #00f0ff;
       display: inline-block;
       animation: flPulse 1.8s infinite ease-in-out;
+      flex-shrink: 0;
     }
     @keyframes flPulse {
       0%, 100% { transform: scale(1); opacity: 1; }
@@ -101,24 +105,27 @@
       color: #ff6b9d;
       font-size: 10px;
       font-weight: 700;
+      white-space: nowrap;
     }
     .fl-right-group {
       display: flex;
       align-items: center;
       flex-wrap: nowrap;
-      gap: 10px;
-      overflow: hidden;
+      gap: 8px;
       min-width: 0;
+      flex: 1 1 auto;
+      justify-content: flex-end;
     }
     .fl-nav {
       display: flex;
       align-items: center;
       flex-wrap: nowrap;
-      gap: 5px;
+      gap: 4px;
       overflow-x: auto;
       white-space: nowrap;
       scrollbar-width: none;
       -ms-overflow-style: none;
+      min-width: 0;
     }
     .fl-nav::-webkit-scrollbar {
       display: none;
@@ -126,8 +133,8 @@
     .fl-link {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
+      gap: 4px;
+      padding: 5px 9px;
       color: #cbd5e1;
       text-decoration: none;
       font-weight: 700;
@@ -178,25 +185,18 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    @media (min-width: 900px) {
+    @media (min-width: 960px) {
       .fl-badge-cert { display: inline-flex; }
     }
-    @media (max-width: 768px) {
-      #focuslink-global-bar,
-      .fl-inner {
-        height: ${BAR_HEIGHT}px !important;
-        min-height: ${BAR_HEIGHT}px !important;
-        max-height: ${BAR_HEIGHT}px !important;
-        flex-wrap: nowrap !important;
-        overflow: hidden !important;
-        padding-left: 6px !important;
-        padding-right: 6px !important;
-        gap: 4px !important;
-      }
+    @media (max-width: 820px) {
       .fl-wip-banner,
       .fl-badge-cert,
       .fl-tag {
         display: none !important;
+      }
+      .fl-inner {
+        padding: 0 6px !important;
+        gap: 4px !important;
       }
       .fl-left {
         gap: 4px !important;
@@ -215,7 +215,7 @@
         gap: 2px !important;
       }
     }
-    @media (max-width: 420px) {
+    @media (max-width: 520px) {
       .fl-brand-text {
         display: none;
       }
@@ -324,47 +324,8 @@
     });
   }
 
-  function getActualBarHeight() {
-    const bar = document.getElementById('focuslink-global-bar');
-    if (bar && bar.offsetHeight > 0) return bar.offsetHeight;
-    return BAR_HEIGHT;
-  }
-
-  function applyTopOffset() {
-    if (!document.body) return;
-    const h = getActualBarHeight();
-
-    // 每次同步都强制保证 body 顶部留出至少 h px，防止被其他样式或状态切换覆盖
-    document.body.style.setProperty('padding-top', `${h}px`, 'important');
-
-    const candidates = document.querySelectorAll(
-      'header, nav, [class*="header"], [class*="navbar"], [class*="nav-bar"], [class*="top-bar"], [class*="Nav"], [class*="Header"]'
-    );
-
-    candidates.forEach((el) => {
-      if (el.id === 'focuslink-global-bar' || el.closest('#focuslink-global-bar')) return;
-
-      const cs = window.getComputedStyle(el);
-      if (cs.display === 'none' || cs.visibility === 'hidden') return;
-      if (cs.transform && cs.transform !== 'none') return;
-
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= h + 24 && rect.height > 0 && rect.height <= 120) {
-        if (cs.position === 'fixed' || cs.position === 'sticky' || cs.position === 'absolute') {
-          const curTop = parseFloat(cs.top);
-          if (Number.isNaN(curTop) || curTop < h) {
-            el.style.setProperty('top', `${h}px`, 'important');
-          }
-        }
-      }
-    });
-  }
-
   function mountBar() {
-    if (document.getElementById('focuslink-global-bar')) {
-      applyTopOffset();
-      return;
-    }
+    if (document.getElementById('focuslink-global-bar')) return;
 
     const target = document.getElementById('focuslink-bar-root');
     if (target) {
@@ -376,7 +337,6 @@
     }
 
     bindWipEvents();
-    applyTopOffset();
   }
 
   if (document.readyState === 'loading') {
@@ -384,12 +344,4 @@
   } else {
     mountBar();
   }
-
-  let scrollTimer = null;
-  window.addEventListener('load', applyTopOffset);
-  window.addEventListener('resize', applyTopOffset);
-  window.addEventListener('scroll', () => {
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(applyTopOffset, 60);
-  }, { passive: true });
 })();
