@@ -32,6 +32,8 @@
       user-select: none;
       width: 100%;
       height: ${BAR_HEIGHT}px;
+      min-height: ${BAR_HEIGHT}px;
+      max-height: ${BAR_HEIGHT}px;
       box-sizing: border-box;
       position: fixed;
       top: 0;
@@ -47,6 +49,8 @@
       margin: 0 auto;
       padding: 0 16px;
       height: ${BAR_HEIGHT}px;
+      min-height: ${BAR_HEIGHT}px;
+      max-height: ${BAR_HEIGHT}px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -273,16 +277,21 @@
     });
   }
 
+  function getActualBarHeight() {
+    const bar = document.getElementById('focuslink-global-bar');
+    if (bar && bar.offsetHeight > 0) return bar.offsetHeight;
+    return BAR_HEIGHT;
+  }
+
   function applyTopOffset() {
     if (!document.body) return;
+    const h = getActualBarHeight();
 
-    // 1. 给页面主体留出第一层顶栏的 38px 高度
     const currentPaddingTop = parseFloat(window.getComputedStyle(document.body).paddingTop) || 0;
-    if (currentPaddingTop < BAR_HEIGHT) {
-      document.body.style.setProperty('padding-top', `${BAR_HEIGHT}px`, 'important');
+    if (currentPaddingTop < h) {
+      document.body.style.setProperty('padding-top', `${h}px`, 'important');
     }
 
-    // 2. 扫描顶部区域的顶栏容器，让它们往下挪出 BAR_HEIGHT
     const candidates = document.querySelectorAll(
       'header, nav, [class*="header"], [class*="navbar"], [class*="nav-bar"], [class*="top-bar"], [class*="Nav"], [class*="Header"]'
     );
@@ -292,18 +301,15 @@
 
       const cs = window.getComputedStyle(el);
       if (cs.display === 'none' || cs.visibility === 'hidden') return;
+      // 跳过自带 transform 位移的元素，避免破坏垂直居中导致局部错位
+      if (cs.transform && cs.transform !== 'none') return;
 
       const rect = el.getBoundingClientRect();
-      if (rect.top <= 80 && rect.height > 0 && rect.height <= 160) {
+      if (rect.top <= h + 24 && rect.height > 0 && rect.height <= 120) {
         if (cs.position === 'fixed' || cs.position === 'sticky' || cs.position === 'absolute') {
           const curTop = parseFloat(cs.top);
-          if (Number.isNaN(curTop) || curTop < BAR_HEIGHT) {
-            el.style.setProperty('top', `${BAR_HEIGHT}px`, 'important');
-          }
-        } else {
-          const curMarginTop = parseFloat(cs.marginTop) || 0;
-          if (curMarginTop < BAR_HEIGHT) {
-            el.style.setProperty('margin-top', `${BAR_HEIGHT}px`, 'important');
+          if (Number.isNaN(curTop) || curTop < h) {
+            el.style.setProperty('top', `${h}px`, 'important');
           }
         }
       }
