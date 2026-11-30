@@ -21,7 +21,7 @@
   const style = document.createElement('style');
   style.textContent = `
     #focuslink-global-bar {
-      background: rgba(5, 7, 14, 0.95);
+      background: rgba(5, 7, 14, 0.96);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       color: #cbd5e1;
@@ -68,6 +68,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       font-size: 12px;
+      outline: none;
     }
     .fl-brand:hover {
       color: #00f0ff;
@@ -125,6 +126,7 @@
       white-space: nowrap;
       transition: all 0.18s ease;
       border: 1px solid transparent;
+      outline: none;
     }
     .fl-link:hover {
       color: #00f0ff;
@@ -280,9 +282,9 @@
       document.body.style.setProperty('padding-top', `${BAR_HEIGHT}px`, 'important');
     }
 
-    // 2. 扫描顶部区域的 header / nav / 顶栏容器，让它们往下挪出 BAR_HEIGHT
+    // 2. 扫描顶部区域的顶栏容器，让它们往下挪出 BAR_HEIGHT
     const candidates = document.querySelectorAll(
-      'header, nav, [class*="header"], [class*="navbar"], [class*="nav-bar"], [class*="top-bar"]'
+      'header, nav, [class*="header"], [class*="navbar"], [class*="nav-bar"], [class*="top-bar"], [class*="Nav"], [class*="Header"]'
     );
 
     candidates.forEach((el) => {
@@ -292,8 +294,7 @@
       if (cs.display === 'none' || cs.visibility === 'hidden') return;
 
       const rect = el.getBoundingClientRect();
-      // 只处理本身就在页面顶部附近（top <= 48px）且高度合理的顶栏元素
-      if (rect.top <= 48 && rect.height > 0 && rect.height <= 140) {
+      if (rect.top <= 80 && rect.height > 0 && rect.height <= 160) {
         if (cs.position === 'fixed' || cs.position === 'sticky' || cs.position === 'absolute') {
           const curTop = parseFloat(cs.top);
           if (Number.isNaN(curTop) || curTop < BAR_HEIGHT) {
