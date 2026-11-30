@@ -274,21 +274,36 @@
   function applyTopOffset() {
     if (!document.body) return;
 
+    // 1. 给页面主体留出第一层顶栏的 38px 高度
     const currentPaddingTop = parseFloat(window.getComputedStyle(document.body).paddingTop) || 0;
     if (currentPaddingTop < BAR_HEIGHT) {
-      document.body.style.paddingTop = `${BAR_HEIGHT}px`;
+      document.body.style.setProperty('padding-top', `${BAR_HEIGHT}px`, 'important');
     }
 
-    const candidates = document.querySelectorAll('header, nav, [class*="header"], [class*="navbar"], [class*="nav-bar"]');
+    // 2. 扫描顶部区域的 header / nav / 顶栏容器，让它们往下挪出 BAR_HEIGHT
+    const candidates = document.querySelectorAll(
+      'header, nav, [class*="header"], [class*="navbar"], [class*="nav-bar"], [class*="top-bar"]'
+    );
+
     candidates.forEach((el) => {
       if (el.id === 'focuslink-global-bar' || el.closest('#focuslink-global-bar')) return;
+
       const cs = window.getComputedStyle(el);
       if (cs.display === 'none' || cs.visibility === 'hidden') return;
 
-      if (cs.position === 'fixed' || cs.position === 'sticky') {
-        const currentTop = parseFloat(cs.top);
-        if (Number.isNaN(currentTop) || currentTop < BAR_HEIGHT) {
-          el.style.setProperty('top', `${BAR_HEIGHT}px`, 'important');
+      const rect = el.getBoundingClientRect();
+      // 只处理本身就在页面顶部附近（top <= 48px）且高度合理的顶栏元素
+      if (rect.top <= 48 && rect.height > 0 && rect.height <= 140) {
+        if (cs.position === 'fixed' || cs.position === 'sticky' || cs.position === 'absolute') {
+          const curTop = parseFloat(cs.top);
+          if (Number.isNaN(curTop) || curTop < BAR_HEIGHT) {
+            el.style.setProperty('top', `${BAR_HEIGHT}px`, 'important');
+          }
+        } else {
+          const curMarginTop = parseFloat(cs.marginTop) || 0;
+          if (curMarginTop < BAR_HEIGHT) {
+            el.style.setProperty('margin-top', `${BAR_HEIGHT}px`, 'important');
+          }
         }
       }
     });
@@ -299,6 +314,7 @@
       applyTopOffset();
       return;
     }
+
     const target = document.getElementById('focuslink-bar-root');
     if (target) {
       target.innerHTML = barHtml;
