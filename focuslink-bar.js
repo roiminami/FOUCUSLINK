@@ -3,6 +3,7 @@
   const FOCUSLINK_HOME = 'https://focuslink.minami.ac.cn/';
   const FOCUSLINK_NOTICE = 'SYS.UPDATE // 応用情報(AP)・TOEICポータル稼働中';
   const BAR_HEIGHT = 38;
+  // wip: true 表示该站点/模块尚未开发，点击会弹出提示而不跳转
   const FOCUSLINK_SITES = [
     { name: 'Portal',     url: 'https://focuslink.minami.ac.cn/', match: 'focuslink.',   wip: false, icon: '⚡' },
     { name: '応用情報',   url: 'https://ipa.minami.ac.cn/ap',     match: '/ap',          wip: false, icon: '💻' },
@@ -263,14 +264,6 @@
     if (currentPaddingTop < BAR_HEIGHT) {
       document.body.style.paddingTop = `${BAR_HEIGHT}px`;
     }
-
-    document.querySelectorAll('header, nav, [class*="header"], [class*="navbar"], [class*="nav"]').forEach((el) => {
-      if (el.id === 'focuslink-global-bar' || el.closest('#focuslink-global-bar')) return;
-      const cs = window.getComputedStyle(el);
-      if ((cs.position === 'fixed' || cs.position === 'sticky') && (cs.top === '0px' || parseFloat(cs.top) === 0)) {
-        el.style.setProperty('top', `${BAR_HEIGHT}px`, 'important');
-      }
-    });
   }
 
   function mountBar() {
