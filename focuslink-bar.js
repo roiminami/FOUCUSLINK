@@ -173,7 +173,7 @@
     }
     #fl-toast {
       position: fixed;
-      top: 48px;
+      top: ${BAR_HEIGHT + 10}px;
       right: 16px;
       background: rgba(5, 7, 14, 0.96);
       backdrop-filter: blur(10px);
@@ -197,7 +197,7 @@
   `;
   document.head.appendChild(style);
 
-  const linksHtml = FOCUSLINK_SITES.map(site => {
+  const linksHtml = FOCUSLINK_SITES.map((site) => {
     const isPortal = site.match === 'focuslink.' && (
       currentHost.includes('focuslink.') ||
       currentHost === '' ||
@@ -258,16 +258,47 @@
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
   }
 
+  function bindWipEvents() {
+    const bar = document.getElementById('focuslink-global-bar');
+    if (!bar || bar.dataset.wipBound === '1') return;
+    bar.dataset.wipBound = '1';
+    bar.addEventListener('click', (e) => {
+      const wipLink = e.target.closest('.fl-link.is-wip');
+      if (!wipLink) return;
+      e.preventDefault();
+      const name = wipLink.getAttribute('data-wip-name') || 'モジュール';
+      showToast(`⚠ ${name} は現在開発中（WIP）です`);
+    });
+  }
+
   function applyTopOffset() {
     if (!document.body) return;
+
     const currentPaddingTop = parseFloat(window.getComputedStyle(document.body).paddingTop) || 0;
     if (currentPaddingTop < BAR_HEIGHT) {
       document.body.style.paddingTop = `${BAR_HEIGHT}px`;
     }
+
+    const candidates = document.querySelectorAll('header, nav, [class*="header"], [class*="navbar"], [class*="nav-bar"]');
+    candidates.forEach((el) => {
+      if (el.id === 'focuslink-global-bar' || el.closest('#focuslink-global-bar')) return;
+      const cs = window.getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return;
+
+      if (cs.position === 'fixed' || cs.position === 'sticky') {
+        const currentTop = parseFloat(cs.top);
+        if (Number.isNaN(currentTop) || currentTop < BAR_HEIGHT) {
+          el.style.setProperty('top', `${BAR_HEIGHT}px`, 'important');
+        }
+      }
+    });
   }
 
   function mountBar() {
-    if (document.getElementById('focuslink-global-bar')) return;
+    if (document.getElementById('focuslink-global-bar')) {
+      applyTopOffset();
+      return;
+    }
     const target = document.getElementById('focuslink-bar-root');
     if (target) {
       target.innerHTML = barHtml;
@@ -277,33 +308,16 @@
       return;
     }
 
-function applyTopOffset() {
-    if (!document.body) return;
-    const currentPaddingTop = parseFloat(window.getComputedStyle(document.body).paddingTop) || 0;
-    if (currentPaddingTop < BAR_HEIGHT) {
-      document.body.style.paddingTop = `${BAR_HEIGHT}px`;
-    }
-
-    const candidates = document.querySelectorAll(
-      'header, nav, [class*="header"], [class*="navbar"], [class*="nav-bar"], [class*="top-bar"]'
-    );
-    candidates.forEach((el) => {
-      if (el.id === 'focuslink-global-bar' || el.closest('#focuslink-global-bar')) return;
-      const cs = window.getComputedStyle(el);
-      const rect = el.getBoundingClientRect();
-
-      // 如果位于页面顶部区域且被隐藏（display: none / visibility: hidden / opacity: 0），尝试让它显示并挪到 FocusLink 顶栏下方
-      const isTopArea = rect.top <= 120 && rect.height >= 0;
-      const isHidden = cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0;
-
-      if (isTopArea && isHidden) {
-        el.style.setProperty('display', 'flex', 'important');
-        el.style.setProperty('visibility', 'visible', 'important');
-        el.style.setProperty('opacity', '1', 'important');
-      }
-
-      if ((cs.position === 'fixed' || cs.position === 'sticky') && (cs.top === '0px' || parseFloat(cs.top) === 0)) {
-        el.style.setProperty('top', `${BAR_HEIGHT}px`, 'important');
-      }
-    });
+    bindWipEvents();
+    applyTopOffset();
   }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBar);
+  } else {
+    mountBar();
+  }
+
+  window.addEventListener('load', applyTopOffset);
+  window.addEventListener('resize', applyTopOffset);
+})();
