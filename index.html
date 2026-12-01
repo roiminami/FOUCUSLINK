@@ -226,14 +226,18 @@
       animation: floatHud 4.5s ease-in-out infinite;
     }
 
-    #cert-thumb-strip::-webkit-scrollbar {
-      height: 5px;
+    /* 横向证书轨道滚动条微调 */
+    #cert-track::-webkit-scrollbar {
+      height: 6px;
     }
-    #cert-thumb-strip::-webkit-scrollbar-track {
+    #cert-track::-webkit-scrollbar-track {
       background: rgba(5, 7, 14, 0.8);
     }
-    #cert-thumb-strip::-webkit-scrollbar-thumb {
+    #cert-track::-webkit-scrollbar-thumb {
       background: rgba(0, 240, 255, 0.35);
+    }
+    #cert-track::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 240, 255, 0.65);
     }
   </style>
 </head>
@@ -750,7 +754,7 @@
       </div>
     </section>
 
-    <!-- [版面 4] 运营者・创作者档案（缩略图自动滚动展示） -->
+    <!-- [版面 4] 运营者・创作者档案（证书横向轨道整排缓慢自动滚动） -->
     <section id="creator" class="section-viewport">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full space-y-5">
         <div class="cyber-ruler">04 ─── SECTOR_04 // CREATOR_ARCHIVE ───</div>
@@ -787,10 +791,10 @@
             </div>
           </div>
 
-          <div class="space-y-4">
+          <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2.5">
               <span class="font-mono-code text-xs font-extrabold text-slate-300">
-                AUTO_THUMBNAIL_SHOWCASE // 対象（<span id="cert-count" class="text-[#00f0ff]">36</span>件）：
+                FILTER_BY_DOMAIN // カテゴリ別（<span id="cert-count" class="text-[#00f0ff]">36</span>件）：
               </span>
               <div class="flex flex-wrap gap-1.5" id="cert-filters">
                 <button type="button" data-cat="all" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#00f0ff] text-[#05070e] transition">ALL</button>
@@ -801,40 +805,17 @@
               </div>
             </div>
 
-            <!-- 缩略图自动滚动展示主面板 -->
-            <div id="cert-showcase-box" class="bg-[#05070e] border border-[#00f0ff]/35 p-4 space-y-3.5">
-              <div class="flex items-center justify-between gap-2">
-                <button type="button" onclick="stepSlide(-1)" aria-label="Previous thumbnail"
-                        class="px-3 py-1.5 bg-[#090e1a] hover:bg-slate-900 border border-[#00f0ff]/40 text-[#00f0ff] font-mono-code text-xs font-bold transition">
-                  ◀ PREV
-                </button>
-
-                <button type="button" id="thumb-hero-trigger" class="flex-1 max-w-md mx-auto group text-left">
-                  <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#090e1a] border border-slate-800 group-hover:border-[#00f0ff] transition">
-                    <img id="thumb-hero-img" src="" alt=""
-                         onerror="this.style.display='none'; document.getElementById('thumb-hero-fallback').classList.remove('hidden');"
-                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                    <div id="thumb-hero-fallback" class="hidden w-full h-full flex items-center justify-center font-mono-code text-xs text-slate-400 p-4 text-center"></div>
-                    <span id="thumb-hero-code" class="absolute top-2 left-2 px-2 py-0.5 bg-[#05070e]/90 border border-[#00f0ff]/45 font-mono-code text-[11px] font-bold text-[#00f0ff]">#001</span>
-                    <span id="thumb-hero-index" class="absolute bottom-2 right-2 px-2 py-0.5 bg-[#05070e]/90 font-mono-code text-[10px] text-slate-300">1 / 36</span>
-                  </div>
-                  <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1">
-                    <div class="font-bold text-sm text-white group-hover:text-[#00f0ff] transition" id="thumb-hero-title"></div>
-                    <div class="flex items-center gap-3 font-mono-code text-xs text-slate-400">
-                      <span id="thumb-hero-stars"></span>
-                      <span id="thumb-hero-meta"></span>
-                    </div>
-                  </div>
-                </button>
-
-                <button type="button" onclick="stepSlide(1)" aria-label="Next thumbnail"
-                        class="px-3 py-1.5 bg-[#090e1a] hover:bg-slate-900 border border-[#00f0ff]/40 text-[#00f0ff] font-mono-code text-xs font-bold transition">
-                  NEXT ▶
-                </button>
-              </div>
-
-              <!-- 底部缩略图自动滚动条 -->
-              <div id="cert-thumb-strip" class="flex gap-2 overflow-x-auto pt-2 border-t border-slate-800/90"></div>
+            <!-- 横向证书轨道（整排缓慢自动滚动） -->
+            <div id="cert-carousel-wrapper" class="relative flex items-center gap-2">
+              <button type="button" onclick="scrollCertTrack(-1)" aria-label="Scroll left"
+                      class="hidden sm:flex w-8 h-8 shrink-0 items-center justify-center bg-[#05070e] border border-[#00f0ff]/40 text-[#00f0ff] font-mono-code text-xs hover:bg-[#00f0ff]/15 transition">
+                ◀
+              </button>
+              <div id="cert-track" class="flex-1 flex gap-3.5 overflow-x-auto pb-2"></div>
+              <button type="button" onclick="scrollCertTrack(1)" aria-label="Scroll right"
+                      class="hidden sm:flex w-8 h-8 shrink-0 items-center justify-center bg-[#05070e] border border-[#00f0ff]/40 text-[#00f0ff] font-mono-code text-xs hover:bg-[#00f0ff]/15 transition">
+                ▶
+              </button>
             </div>
           </div>
         </div>
@@ -899,7 +880,7 @@
   <script src="focuslink-bar.js"></script>
 
   <script>
-    // 1. 证书完整数据源（自动统计数量、星级渲染与缩略图自动滚动展示）
+    // 1. 证书完整数据源（自动统计数量、星级渲染与整排缓慢自动横向滚动）
     const CERT_BASE_URL = "./img/certification/";
 
     const certFiles = [
@@ -978,24 +959,10 @@
       return "★".repeat(stars) + "☆".repeat(5 - stars);
     }
 
-    const showcaseBox = document.getElementById("cert-showcase-box");
-    const thumbStripEl = document.getElementById("cert-thumb-strip");
+    const certTrackEl = document.getElementById("cert-track");
+    const certCarouselWrapper = document.getElementById("cert-carousel-wrapper");
     const certCountEl = document.getElementById("cert-count");
     const certFilterBtns = document.querySelectorAll(".cert-filter-btn");
-
-    const heroImgEl = document.getElementById("thumb-hero-img");
-    const heroFallbackEl = document.getElementById("thumb-hero-fallback");
-    const heroCodeEl = document.getElementById("thumb-hero-code");
-    const heroIndexEl = document.getElementById("thumb-hero-index");
-    const heroTitleEl = document.getElementById("thumb-hero-title");
-    const heroStarsEl = document.getElementById("thumb-hero-stars");
-    const heroMetaEl = document.getElementById("thumb-hero-meta");
-    const heroTriggerEl = document.getElementById("thumb-hero-trigger");
-
-    let filteredCerts = [];
-    let currentSlideIdx = 0;
-    let slidePaused = false;
-    let slideTimer = null;
 
     function parseCertMeta(item) {
       const stem = item.file.replace(/\.jpg$/i, "");
@@ -1015,93 +982,105 @@
       };
     }
 
-    function highlightThumbnail(idx) {
-      const thumbs = thumbStripEl.querySelectorAll("[data-thumb-idx]");
-      thumbs.forEach((btn, i) => {
-        const active = i === idx;
-        btn.classList.toggle("border-[#00f0ff]", active);
-        btn.classList.toggle("opacity-100", active);
-        btn.classList.toggle("border-slate-800", !active);
-        btn.classList.toggle("opacity-60", !active);
-        if (active) {
-          btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-        }
-      });
-    }
+    function buildCertCard(item) {
+      const m = parseCertMeta(item);
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `shrink-0 w-56 sm:w-60 text-left bg-[#05070e] border ${
+        item.nat ? "border-[#ff4d8d]/50 hover:border-[#ff4d8d]" : "border-[#00f0ff]/30 hover:border-[#00f0ff]"
+      } p-2.5 flex flex-col justify-between gap-2 transition`;
 
-    function showSlide(idx) {
-      if (!filteredCerts.length) return;
-      currentSlideIdx = ((idx % filteredCerts.length) + filteredCerts.length) % filteredCerts.length;
-      const m = parseCertMeta(filteredCerts[currentSlideIdx]);
-
-      heroImgEl.style.display = "block";
-      heroFallbackEl.classList.add("hidden");
-      heroImgEl.src = m.src;
-      heroImgEl.alt = m.title;
-      heroFallbackEl.textContent = `#${m.code} // ${m.title}`;
-
-      heroCodeEl.textContent = `#${m.code}`;
-      heroIndexEl.textContent = `${currentSlideIdx + 1} / ${filteredCerts.length}`;
-      heroTitleEl.textContent = m.title;
-      heroStarsEl.innerHTML = m.levelHtml;
-      heroMetaEl.textContent = `${m.hours} · ${m.date}`;
-
-      heroTriggerEl.onclick = () => openCertModal(m);
-      highlightThumbnail(currentSlideIdx);
-    }
-
-    function renderShowcase(cat = "all") {
-      filteredCerts = certFiles.filter(d => cat === "all" || d.cat === cat);
-      certCountEl.textContent = filteredCerts.length;
-      thumbStripEl.innerHTML = "";
-
-      filteredCerts.forEach((item, idx) => {
-        const m = parseCertMeta(item);
-        const thumbBtn = document.createElement("button");
-        thumbBtn.type = "button";
-        thumbBtn.dataset.thumbIdx = idx;
-        thumbBtn.title = `#${m.code} ${m.title}`;
-        thumbBtn.className = "shrink-0 w-24 sm:w-28 bg-[#090e1a] border border-slate-800 opacity-60 hover:opacity-100 p-1 transition";
-
-        thumbBtn.innerHTML = `
-          <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#05070e]">
-            <img src="${m.src}" alt="${m.title}" loading="lazy"
-                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                 class="w-full h-full object-cover" />
-            <div class="hidden w-full h-full flex items-center justify-center font-mono-code text-[9px] text-slate-400">#${m.code}</div>
+      card.innerHTML = `
+        <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#090e1a] border border-slate-800">
+          <img src="${m.src}" alt="${m.title}" loading="lazy"
+               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+               class="w-full h-full object-cover" />
+          <div class="hidden w-full h-full flex items-center justify-center font-mono-code text-[11px] text-slate-400 p-2 text-center">
+            #${m.code} // NO_PREVIEW
           </div>
-          <div class="font-mono-code text-[9px] text-slate-300 truncate mt-1">#${m.code} ${m.title}</div>
-        `;
+          <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-[#05070e]/90 font-mono-code text-[10px] font-bold text-[#00f0ff]">#${m.code}</span>
+        </div>
+        <div class="space-y-1">
+          <div class="font-bold text-xs text-white line-clamp-1">${m.title}</div>
+          <div class="flex items-center justify-between font-mono-code text-[11px] text-slate-400">
+            <span>${m.levelHtml}</span>
+            <span>${m.hours}</span>
+          </div>
+          <div class="font-mono-code text-[10px] text-slate-500">${m.date}</div>
+        </div>
+      `;
 
-        thumbBtn.addEventListener("click", () => {
-          slidePaused = true;
-          showSlide(idx);
-          setTimeout(() => { slidePaused = false; }, 2200);
-        });
-
-        thumbStripEl.appendChild(thumbBtn);
+      card.addEventListener("click", () => {
+        openCertModal(m);
       });
 
-      showSlide(0);
+      return card;
     }
 
-    function stepSlide(delta) {
-      slidePaused = true;
-      showSlide(currentSlideIdx + delta);
-      setTimeout(() => { slidePaused = false; }, 2200);
+    let loopHalfWidth = 0;
+
+    function renderCertTrack(cat = "all") {
+      const items = certFiles.filter(d => cat === "all" || d.cat === cat);
+      certCountEl.textContent = items.length;
+      certTrackEl.innerHTML = "";
+
+      // 第一组卡片
+      items.forEach(item => certTrackEl.appendChild(buildCertCard(item)));
+
+      // 复制一份实现整排无缝循环缓慢滚动
+      if (items.length > 0) {
+        items.forEach(item => certTrackEl.appendChild(buildCertCard(item)));
+      }
+
+      certTrackEl.scrollLeft = 0;
+      requestAnimationFrame(() => {
+        loopHalfWidth = certTrackEl.scrollWidth / 2;
+      });
     }
 
-    function startAutoSlide() {
-      if (slideTimer) clearInterval(slideTimer);
-      slideTimer = setInterval(() => {
-        if (!slidePaused) {
-          showSlide(currentSlideIdx + 1);
+    let autoScrollPaused = false;
+    let scrollAccumulator = 0;
+
+    function startSlowAutoScroll() {
+      setInterval(() => {
+        if (autoScrollPaused) return;
+        const maxScroll = certTrackEl.scrollWidth - certTrackEl.clientWidth;
+        if (maxScroll <= 0) return;
+
+        // 每次缓慢推进约 0.55px
+        scrollAccumulator += 0.55;
+        if (scrollAccumulator >= 1) {
+          const step = Math.floor(scrollAccumulator);
+          scrollAccumulator -= step;
+          certTrackEl.scrollLeft += step;
+
+          if (loopHalfWidth > 0 && certTrackEl.scrollLeft >= loopHalfWidth) {
+            certTrackEl.scrollLeft -= loopHalfWidth;
+          } else if (certTrackEl.scrollLeft >= maxScroll) {
+            certTrackEl.scrollLeft = 0;
+          }
         }
-      }, 2800);
+      }, 20);
     }
 
-    showcaseBox.addEventListener("mouseenter", () => { slidePaused = true; });
-    showcaseBox.addEventListener("mouseleave", () => { slidePaused = false; });
+    certCarouselWrapper.addEventListener("mouseenter", () => {
+      autoScrollPaused = true;
+    });
+    certCarouselWrapper.addEventListener("mouseleave", () => {
+      autoScrollPaused = false;
+    });
+    certTrackEl.addEventListener("touchstart", () => {
+      autoScrollPaused = true;
+    }, { passive: true });
+    certTrackEl.addEventListener("touchend", () => {
+      setTimeout(() => { autoScrollPaused = false; }, 1200);
+    });
+
+    function scrollCertTrack(dir) {
+      autoScrollPaused = true;
+      certTrackEl.scrollBy({ left: dir * 320, behavior: "smooth" });
+      setTimeout(() => { autoScrollPaused = false; }, 1800);
+    }
 
     certFilterBtns.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1111,12 +1090,12 @@
         });
         btn.classList.remove("bg-[#05070e]", "border", "border-slate-700", "text-slate-300");
         btn.classList.add("bg-[#00f0ff]", "text-[#05070e]");
-        renderShowcase(btn.dataset.cat);
+        renderCertTrack(btn.dataset.cat);
       });
     });
 
-    renderShowcase("all");
-    startAutoSlide();
+    renderCertTrack("all");
+    startSlowAutoScroll();
 
     // 2. 高度専門職（1号ロ）积分计算器
     const hspIds = [
