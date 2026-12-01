@@ -36,7 +36,6 @@
       background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
     }
 
-    /* 极细腻 CRT 扫描线氛围层 */
     body::after {
       content: "";
       position: fixed;
@@ -80,7 +79,6 @@
       scroll-margin-top: 42px;
     }
 
-    /* 右侧极简纯刻度条（悬停才浮现文字，绝不遮挡正文） */
     .hud-dot {
       transition: all 0.2s ease;
     }
@@ -100,7 +98,6 @@
       box-shadow: 0 0 10px rgba(0, 240, 255, 0.85);
     }
 
-    /* 赛博机甲切角按钮 */
     .cyber-btn {
       clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
       transition: all 0.2s ease;
@@ -110,7 +107,6 @@
       filter: brightness(1.1);
     }
 
-    /* 自定义赛博 HUD 下拉框 */
     .cyber-select {
       appearance: none;
       -webkit-appearance: none;
@@ -127,7 +123,6 @@
       box-shadow: 0 0 12px rgba(0, 240, 255, 0.22);
     }
 
-    /* 克制单主色 HUD 卡片 + 四隅准星 */
     .cyber-card {
       position: relative;
       border-radius: 0 !important;
@@ -170,7 +165,6 @@
       border-color: var(--cyber-cyan);
     }
 
-    /* 开发中模块：全息幽灵线框态 */
     .cyber-ghost {
       position: relative;
       border-radius: 0 !important;
@@ -190,7 +184,6 @@
       border-color: rgba(0, 240, 255, 0.5);
     }
 
-    /* 赛博坐标标尺分割线 */
     .cyber-ruler {
       display: flex;
       align-items: center;
@@ -232,11 +225,25 @@
     .float-hud {
       animation: floatHud 4.5s ease-in-out infinite;
     }
+
+    /* 横向证书轨道滚动条微调 */
+    #cert-track::-webkit-scrollbar {
+      height: 6px;
+    }
+    #cert-track::-webkit-scrollbar-track {
+      background: rgba(5, 7, 14, 0.8);
+    }
+    #cert-track::-webkit-scrollbar-thumb {
+      background: rgba(0, 240, 255, 0.35);
+    }
+    #cert-track::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 240, 255, 0.65);
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#00f0ff] selection:text-[#05070e]">
 
-  <!-- 右侧极简纯刻度导航（悬停才弹出文字，绝不压住正文） -->
+  <!-- 右侧极简纯刻度导航 -->
   <aside aria-label="Section HUD Navigation" class="hidden xl:flex fixed right-3 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-3 font-mono-code text-[10px]">
     <a href="#hero" data-target="hero" class="hud-dot active flex items-center gap-2">
       <span class="hud-label px-2 py-0.5 bg-[#05070e]/95 border border-[#00f0ff]/40 text-[#00f0ff]">00_HOME</span>
@@ -306,7 +313,7 @@
     <section id="hero" class="hero-viewport">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full">
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          
+
           <div class="lg:col-span-7 space-y-4">
             <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 bg-[#00f0ff]/10 border border-[#00f0ff]/35 font-mono-code text-xs font-bold text-[#00f0ff]">
               <span class="w-2 h-2 bg-[#00f0ff] animate-ping"></span>
@@ -333,7 +340,6 @@
               </a>
             </div>
 
-            <!-- 3个核心指标模块 -->
             <div class="grid grid-cols-3 gap-3 pt-1 max-w-xl">
               <div class="cyber-card p-3">
                 <div class="font-mono-code text-[10px] text-slate-400">VERIFIED_CERTS</div>
@@ -393,7 +399,7 @@
       </div>
     </section>
 
-    <!-- [版面 2] 学習ポータル + 轻量级 6 步攻略流程条 -->
+    <!-- [版面 2] 学習ポータル -->
     <section id="services" class="section-viewport">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full space-y-5">
         <div class="cyber-ruler">01 ─── SECTOR_01 // ACTIVE_LEARNING_NODES ───</div>
@@ -466,7 +472,6 @@
           </a>
         </div>
 
-        <!-- 开发中节点（幽灵线框态） -->
         <div class="grid md:grid-cols-3 gap-4 items-stretch">
           <div onclick="openWipModal('🛡️ 情報処理安全確保支援士 (SC) 攻略', '応用情報(AP)合格後の次のステップとして、高度セキュリティ国家資格（スキルレベル4）の午後記述対策と多言語解説モジュールを構築中です。')"
                class="cyber-ghost cursor-pointer p-4 group flex flex-col justify-between h-full">
@@ -507,7 +512,7 @@
       </div>
     </section>
 
-    <!-- [轻量级横向流程条] AP 6ステップ攻略法（不占整屏，视觉退居辅助） -->
+    <!-- [轻量级横向流程条] AP 6ステップ攻略法 -->
     <section id="method" class="py-10 border-y border-[#00f0ff]/15 bg-[#070b14]/75">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
@@ -520,7 +525,6 @@
           </a>
         </div>
 
-        <!-- 紧凑单行流水线 -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
           <div class="bg-[#05070e] border border-slate-800 px-3 py-2.5">
             <div class="font-mono-code text-[10px] text-[#00f0ff]">01 // INPUT</div>
@@ -560,7 +564,7 @@
       </div>
     </section>
 
-    <!-- [版面 3] 高度専門職（1号ロ）100% 真实法务省官方积分计算器 -->
+    <!-- [版面 3] 高度専門職（1号ロ）ポイント試算 -->
     <section id="hsp" class="section-viewport">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full space-y-4">
         <div class="cyber-ruler">03 ─── SECTOR_03 // HSP_1(ロ)_OFFICIAL_SIMULATOR ───</div>
@@ -647,7 +651,6 @@
                 </div>
               </div>
 
-              <!-- 特別加算項目 -->
               <div>
                 <div class="font-mono-code text-[11px] font-bold text-[#00f0ff] mb-2 tracking-wider">[BONUS_FACTORS] 特別加算項目（該当するものを選択）</div>
                 <div class="grid sm:grid-cols-2 gap-2">
@@ -694,7 +697,6 @@
               </div>
             </div>
 
-            <!-- 右侧：实时积分 HUD 读数面板 -->
             <div class="lg:col-span-4 bg-[#05070e] border border-[#00f0ff]/45 p-5 space-y-3.5">
               <div class="flex items-center justify-between font-mono-code text-xs">
                 <span class="text-[#00f0ff] font-bold">TOTAL_SCORE_HUD</span>
@@ -752,7 +754,7 @@
       </div>
     </section>
 
-    <!-- [版面 4] 运营者・创作者档案（36资格矩阵） -->
+    <!-- [版面 4] 运营者・创作者档案（36张证书横向滚动卡片） -->
     <section id="creator" class="section-viewport">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full space-y-5">
         <div class="cyber-ruler">04 ─── SECTOR_04 // CREATOR_ARCHIVE ───</div>
@@ -791,19 +793,28 @@
 
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2.5">
-              <span class="font-mono-code text-xs font-extrabold text-slate-300">FILTER_BY_DOMAIN // カテゴリ別：</span>
+              <span class="font-mono-code text-xs font-extrabold text-slate-300">
+                FILTER_BY_DOMAIN // カテゴリ別（<span id="cert-count" class="text-[#00f0ff]">36</span>件）：
+              </span>
               <div class="flex flex-wrap gap-1.5" id="cert-filters">
-                <button data-cat="all" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#00f0ff] text-[#05070e] transition">ALL</button>
-                <button data-cat="national" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#05070e] border border-slate-700 text-slate-300 hover:border-[#00f0ff] transition">🏅 国家・公的資格</button>
-                <button data-cat="cloud" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#05070e] border border-slate-700 text-slate-300 hover:border-[#00f0ff] transition">☁️ Cloud / K8s</button>
-                <button data-cat="infra" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#05070e] border border-slate-700 text-slate-300 hover:border-[#00f0ff] transition">🖥️ Infra / Linux</button>
-                <button data-cat="ai" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#05070e] border border-slate-700 text-slate-300 hover:border-[#00f0ff] transition">🤖 AI / Dev / Mgmt</button>
+                <button type="button" data-cat="all" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#00f0ff] text-[#05070e] transition">ALL</button>
+                <button type="button" data-cat="national" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#05070e] border border-slate-700 text-slate-300 hover:border-[#00f0ff] transition">🏅 国家・公的資格</button>
+                <button type="button" data-cat="cloud" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#05070e] border border-slate-700 text-slate-300 hover:border-[#00f0ff] transition">☁️ Cloud / K8s</button>
+                <button type="button" data-cat="infra" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#05070e] border border-slate-700 text-slate-300 hover:border-[#00f0ff] transition">🖥️ Infra / Linux</button>
+                <button type="button" data-cat="ai" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#05070e] border border-slate-700 text-slate-300 hover:border-[#00f0ff] transition">🤖 AI / Dev / Mgmt</button>
               </div>
             </div>
-            <div id="cert-list" class="flex flex-wrap gap-2"></div>
-            <div id="cert-toggle-wrap" class="pt-1">
-              <button type="button" id="cert-toggle-btn" onclick="toggleCertExpand()" class="font-mono-code text-xs font-bold text-[#00f0ff] hover:underline">
-                SHOW_ALL_RECORDS (17) ▼
+
+            <!-- 横向滚动证书轨道 -->
+            <div class="relative flex items-center gap-2">
+              <button type="button" onclick="scrollCertTrack(-1)" aria-label="Scroll left"
+                      class="hidden sm:flex w-8 h-8 shrink-0 items-center justify-center bg-[#05070e] border border-[#00f0ff]/40 text-[#00f0ff] font-mono-code text-xs hover:bg-[#00f0ff]/15 transition">
+                ◀
+              </button>
+              <div id="cert-track" class="flex-1 flex gap-3.5 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth"></div>
+              <button type="button" onclick="scrollCertTrack(1)" aria-label="Scroll right"
+                      class="hidden sm:flex w-8 h-8 shrink-0 items-center justify-center bg-[#05070e] border border-[#00f0ff]/40 text-[#00f0ff] font-mono-code text-xs hover:bg-[#00f0ff]/15 transition">
+                ▶
               </button>
             </div>
           </div>
@@ -848,14 +859,15 @@
 
   </main>
 
-  <!-- 预告功能 HUD 弹窗 -->
+  <!-- 预告功能 / 证书预览 HUD 弹窗 -->
   <div id="wip-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
-    <div class="cyber-card max-w-md w-full p-6 space-y-4">
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#00f0ff]/12 text-[#00f0ff] border border-[#00f0ff]/40 font-mono-code text-xs font-bold">
+    <div class="cyber-card max-w-lg w-full p-6 space-y-4">
+      <div id="wip-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#00f0ff]/12 text-[#00f0ff] border border-[#00f0ff]/40 font-mono-code text-xs font-bold">
         ◌ MODULE_IN_DEVELOPMENT
       </div>
       <h3 id="wip-title" class="text-xl font-black text-white"></h3>
-      <p id="wip-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+      <img id="wip-img" src="" alt="" class="hidden w-full max-h-72 object-contain bg-[#05070e] border border-slate-800" />
+      <p id="wip-desc" class="text-sm text-slate-300 leading-relaxed whitespace-pre-line"></p>
       <div class="pt-2 flex justify-end">
         <button onclick="closeWipModal()" class="px-5 py-2 cyber-btn bg-[#00f0ff] text-[#05070e] font-mono-code text-xs font-black">
           CLOSE_HUD
@@ -868,78 +880,129 @@
   <script src="focuslink-bar.js"></script>
 
   <script>
-    // 1. 36项资格数据与分类筛选
-    const certData = [
-      { name: "JLPT 日本語能力試験 N1 (170/180点)", cat: "national", isNat: true },
-      { name: "基本情報技術者試験 (FE / 国家資格)", cat: "national", isNat: true },
-      { name: "宅地建物取引士 (国家資格)", cat: "national", isNat: true },
-      { name: "情報セキュリティマネジメント (国家資格)", cat: "national", isNat: true },
-      { name: "ITパスポート (国家資格) / FP3級 / 簿記3級", cat: "national", isNat: true },
-      { name: "AWS Solutions Architect Professional (SAP)", cat: "cloud" },
-      { name: "AWS Solutions Architect Associate (SAA)", cat: "cloud" },
-      { name: "CKS (Kubernetes Security Specialist)", cat: "cloud" },
-      { name: "Red Hat Certified Engineer (RHCE) / RHCSA", cat: "infra" },
-      { name: "JDLA Deep Learning G検定 / 生成AIパスポート", cat: "ai" },
-      { name: "AWS Developer / SysOps / AI Practitioner", cat: "cloud" },
-      { name: "CKA / CKAD / KCNA (Cloud Native)", cat: "cloud" },
-      { name: "Google Cloud Digital Leader / Azure AZ-900 & AI-900", cat: "cloud" },
-      { name: "Red Hat OpenShift (EX280) / Containers (EX188)", cat: "infra" },
-      { name: "LPIC-1 / Linux Essentials / CompTIA Network+", cat: "infra" },
-      { name: "Python 3 エンジニア認定 / Java SE Bronze", cat: "ai" },
-      { name: "Registered Scrum Master / Product Owner / ITIL4", cat: "ai" }
+    // 1. 36 份证书完整数据源（FOUCUSLINK/img/certification）
+    const CERT_BASE_URL = "./img/certification/";
+
+    const certFiles = [
+      { file: "001_日本語能力試験_難易度不明_学習時間不明_取得日不明.jpg", title: "日本語能力試験", cat: "national", nat: true },
+      { file: "002_PHP7初級試験_難易度不明_学習時間不明_取得日不明.jpg", title: "PHP7初級試験", cat: "ai" },
+      { file: "003_日本商工会議所簿記検定3級_難易度不明_学習時間不明_取得日不明.jpg", title: "日本商工会議所簿記検定3級", cat: "national", nat: true },
+      { file: "004_ITパスポート_難易度2星_学習150h_取得日2021-12-14.jpg", title: "ITパスポート", cat: "national", nat: true },
+      { file: "005_Python3エンジニア認定基礎試験_難易度1星_学習20h_取得日2023-05-20.jpg", title: "Python3エンジニア認定基礎試験", cat: "ai" },
+      { file: "006_情報セキュリティマネジメント_難易度3星_学習100h_取得日2023-06-08.jpg", title: "情報セキュリティマネジメント", cat: "national", nat: true },
+      { file: "007_Oracle Certified Java Programmer Bronze_難易度1星_学習50h_取得日2023-06-25.jpg", title: "Oracle Certified Java Programmer Bronze", cat: "ai" },
+      { file: "008_基本情報技術者試験_難易度3星_学習300h_取得日2023-07-09.jpg", title: "基本情報技術者試験", cat: "national", nat: true },
+      { file: "009_Azure Fundamentals AZ-900_難易度1星_学習15h_取得日2023-07-15.jpg", title: "Azure Fundamentals AZ-900", cat: "cloud" },
+      { file: "010_Google Cloud Digital Leader_難易度1星_学習20h_取得日2023-07-25.jpg", title: "Google Cloud Digital Leader", cat: "cloud" },
+      { file: "011_Linux Essentials_難易度1星_学習45h_取得日2023-08-09.jpg", title: "Linux Essentials", cat: "infra" },
+      { file: "012_Registered Scrum Master_難易度2星_学習20h_取得日2023-09-27.jpg", title: "Registered Scrum Master", cat: "ai" },
+      { file: "013_Linux技術者認定Level1_難易度2星_学習100h_取得日2023-12-11.jpg", title: "Linux技術者認定Level1", cat: "infra" },
+      { file: "014_Registered Product Owner_難易度2星_学習15h_取得日2024-02-02.jpg", title: "Registered Product Owner", cat: "ai" },
+      { file: "015_CompTIA Network+_難易度2星_学習100h_取得日2024-02-13.jpg", title: "CompTIA Network+", cat: "infra" },
+      { file: "016_AWS Certified Developer Associate_難易度2星_学習40h_取得日2024-03-21.jpg", title: "AWS Certified Developer Associate", cat: "cloud" },
+      { file: "017_AWS Certified SysOps Administrator_難易度2星_学習30h_取得日2024-04-01.jpg", title: "AWS Certified SysOps Administrator", cat: "cloud" },
+      { file: "018_Azure AI Fundamentals AI-900_難易度1星_学習15h_取得日2024-04-26.jpg", title: "Azure AI Fundamentals AI-900", cat: "cloud" },
+      { file: "019_Kubernetes KCNA_難易度2星_学習40h_取得日2024-04-28.jpg", title: "Kubernetes KCNA", cat: "cloud" },
+      { file: "020_Certified Kubernetes Administrator CKA_難易度3星_学習100h_取得日2024-05-27.jpg", title: "Certified Kubernetes Administrator CKA", cat: "cloud" },
+      { file: "021_Certified Kubernetes Application Developer CKAD_難易度3星_学習100h_取得日2024-05-30.jpg", title: "Certified Kubernetes Application Developer CKAD", cat: "cloud" },
+      { file: "022_Certified Kubernetes Security Specialist CKS_難易度4星_学習120h_取得日2024-06-19.jpg", title: "Certified Kubernetes Security Specialist CKS", cat: "cloud" },
+      { file: "023_JDLA Deep Learning for GENERAL G検定_難易度2星_学習80h_取得日2024-07-06.jpg", title: "JDLA Deep Learning for GENERAL G検定", cat: "ai" },
+      { file: "024_Red Hat Certified System Administrator RHCSA_難易度2星_学習100h_取得日2024-10-22.jpg", title: "Red Hat Certified System Administrator RHCSA", cat: "infra" },
+      { file: "025_Red Hat Certified Engineer RHCE_難易度3星_学習120h_取得日2024-11-14.jpg", title: "Red Hat Certified Engineer RHCE", cat: "infra" },
+      { file: "026_AWS Solutions Architect Associate_難易度2星_学習80h_取得日2025-01-25.jpg", title: "AWS Solutions Architect Associate", cat: "cloud" },
+      { file: "027_AWS Certified AI Practitioner_難易度1星_学習45h_取得日2025-02-06.jpg", title: "AWS Certified AI Practitioner", cat: "cloud" },
+      { file: "028_AWS Machine Learning Engineer Associate_難易度2星_学習60h_取得日2025-02-13.jpg", title: "AWS Machine Learning Engineer Associate", cat: "cloud" },
+      { file: "029_AWS Solutions Architect Professional SAP_難易度3星_学習250h_取得日2025-02-20.jpg", title: "AWS Solutions Architect Professional SAP", cat: "cloud" },
+      { file: "030_生成AIパスポート試験_難易度1星_学習20h_取得日2025-03-15.jpg", title: "生成AIパスポート試験", cat: "ai" },
+      { file: "031_EX280 OpenShift Administration_難易度4星_学習200h_取得日2025-03-19.jpg", title: "EX280 OpenShift Administration", cat: "infra" },
+      { file: "032_IBM Certified Advocate Cloud v2_難易度1星_学習15h_取得日2025-03-25.jpg", title: "IBM Certified Advocate Cloud v2", cat: "cloud" },
+      { file: "033_EX188 Red Hat Containers_難易度3星_学習150h_取得日2025-10-02.jpg", title: "EX188 Red Hat Containers", cat: "infra" },
+      { file: "034_宅地建物取引士_難易度5星_学習600h_取得日2025-10-19.jpg", title: "宅地建物取引士", cat: "national", nat: true },
+      { file: "035_ITIL4 Foundation_難易度1星_学習35h_取得日2026-01-09.jpg", title: "ITIL4 Foundation", cat: "ai" },
+      { file: "036_FP技能士3級_難易度1星_学習30h_取得日2026-02-17.jpg", title: "FP技能士3級", cat: "national", nat: true }
     ];
 
-    const certListEl = document.getElementById("cert-list");
-    const filterBtns = document.querySelectorAll(".cert-filter-btn");
-    const toggleWrap = document.getElementById("cert-toggle-wrap");
-    const toggleBtn = document.getElementById("cert-toggle-btn");
-    let currentCat = "all";
-    let certExpanded = false;
+    const certTrackEl = document.getElementById("cert-track");
+    const certCountEl = document.getElementById("cert-count");
+    const certFilterBtns = document.querySelectorAll(".cert-filter-btn");
 
-    function renderCerts(cat) {
-      currentCat = cat;
-      certListEl.innerHTML = "";
-      const filtered = certData.filter(item => cat === "all" || item.cat === cat);
-      const visibleItems = (cat === "all" && !certExpanded) ? filtered.slice(0, 10) : filtered;
+    function parseCertMeta(item) {
+      const stem = item.file.replace(/\.jpg$/i, "");
+      const parts = stem.split("_");
+      const code = parts[0] || "";
+      const clean = (val) => (!val || val.includes("不明")) ? "未記録" : val;
+      return {
+        code,
+        title: item.title,
+        level: clean(parts[2]),
+        hours: clean(parts[3]?.replace(/^学習/, "")),
+        date: clean(parts[4]?.replace(/^取得日/, "")),
+        src: CERT_BASE_URL + encodeURIComponent(item.file)
+      };
+    }
 
-      visibleItems.forEach(item => {
-        const span = document.createElement("span");
-        span.className = item.isNat
-          ? "px-2.5 py-1 font-mono-code text-xs font-bold bg-[#ff4d8d]/12 border border-[#ff4d8d]/45 text-[#ff85a2]"
-          : "px-2.5 py-1 font-mono-code text-xs bg-[#05070e] border border-[#00f0ff]/25 text-slate-300";
-        span.textContent = item.name;
-        certListEl.appendChild(span);
+    function renderCertTrack(cat = "all") {
+      const items = certFiles.filter(d => cat === "all" || d.cat === cat);
+      certCountEl.textContent = items.length;
+      certTrackEl.innerHTML = "";
+
+      items.forEach(item => {
+        const m = parseCertMeta(item);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `snap-start shrink-0 w-56 sm:w-60 text-left bg-[#05070e] border ${
+          item.nat ? "border-[#ff4d8d]/50 hover:border-[#ff4d8d]" : "border-[#00f0ff]/30 hover:border-[#00f0ff]"
+        } p-2.5 flex flex-col justify-between gap-2 transition`;
+
+        card.innerHTML = `
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#090e1a] border border-slate-800">
+            <img src="${m.src}" alt="${m.title}" loading="lazy"
+                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                 class="w-full h-full object-cover" />
+            <div class="hidden w-full h-full flex items-center justify-center font-mono-code text-[11px] text-slate-400 p-2 text-center">
+              #${m.code} // NO_PREVIEW
+            </div>
+            <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-[#05070e]/90 font-mono-code text-[10px] font-bold text-[#00f0ff]">#${m.code}</span>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-xs text-white line-clamp-1">${m.title}</div>
+            <div class="flex items-center justify-between font-mono-code text-[10px] text-slate-400">
+              <span>${m.level}</span>
+              <span>${m.hours}</span>
+            </div>
+            <div class="font-mono-code text-[10px] text-slate-500">${m.date}</div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => {
+          openCertModal(m);
+        });
+
+        certTrackEl.appendChild(card);
       });
 
-      if (cat === "all") {
-        toggleWrap.classList.remove("hidden");
-        toggleBtn.textContent = certExpanded
-          ? "COLLAPSE_LIST ▲"
-          : `SHOW_ALL_RECORDS (${filtered.length}) ▼`;
-      } else {
-        toggleWrap.classList.add("hidden");
-      }
+      certTrackEl.scrollLeft = 0;
     }
 
-    function toggleCertExpand() {
-      certExpanded = !certExpanded;
-      renderCerts(currentCat);
+    function scrollCertTrack(dir) {
+      certTrackEl.scrollBy({ left: dir * 320, behavior: "smooth" });
     }
 
-    filterBtns.forEach(btn => {
+    certFilterBtns.forEach(btn => {
       btn.addEventListener("click", () => {
-        filterBtns.forEach(b => {
+        certFilterBtns.forEach(b => {
           b.classList.remove("bg-[#00f0ff]", "text-[#05070e]");
           b.classList.add("bg-[#05070e]", "border", "border-slate-700", "text-slate-300");
         });
         btn.classList.remove("bg-[#05070e]", "border", "border-slate-700", "text-slate-300");
         btn.classList.add("bg-[#00f0ff]", "text-[#05070e]");
-        renderCerts(btn.dataset.cat);
+        renderCertTrack(btn.dataset.cat);
       });
     });
-    renderCerts("all");
 
-    // 2. 高度専門職（1号ロ）100% 真实法务省官方积分计算器 + HUD 跳数动效
+    renderCertTrack("all");
+
+    // 2. 高度専門職（1号ロ）积分计算器
     const hspIds = [
       "hsp-edu", "hsp-age", "hsp-exp", "hsp-income",
       "hsp-lang", "hsp-cert",
@@ -1106,8 +1169,27 @@
     }
 
     function openWipModal(title, desc) {
+      document.getElementById("wip-badge").textContent = "◌ MODULE_IN_DEVELOPMENT";
       document.getElementById("wip-title").textContent = title;
+      const img = document.getElementById("wip-img");
+      img.src = "";
+      img.classList.add("hidden");
       document.getElementById("wip-desc").textContent = desc;
+      const modal = document.getElementById("wip-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function openCertModal(m) {
+      document.getElementById("wip-badge").textContent = `🏅 CERT_RECORD // #${m.code}`;
+      document.getElementById("wip-title").textContent = m.title;
+      const img = document.getElementById("wip-img");
+      img.src = m.src;
+      img.alt = m.title;
+      img.classList.remove("hidden");
+      img.onerror = () => img.classList.add("hidden");
+      document.getElementById("wip-desc").textContent =
+        `${m.level}  ·  学習時間 ${m.hours}  ·  取得日 ${m.date}`;
       const modal = document.getElementById("wip-modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
