@@ -109,7 +109,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 260px;
+      max-width: 240px;
     }
     .fl-right-group {
       display: flex;
@@ -138,7 +138,7 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      padding: 4px 7px;
+      padding: 4px 6px;
       color: #cbd5e1;
       text-decoration: none;
       font-weight: 700;
@@ -189,19 +189,19 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    @media (min-width: 1120px) {
+    @media (min-width: 1180px) {
       .fl-badge-cert { display: inline-flex; }
     }
-    @media (max-width: 1020px) {
+    @media (max-width: 1080px) {
       .fl-wip-banner {
-        max-width: 150px;
+        max-width: 140px;
       }
       .fl-link {
         padding: 3px 5px;
         font-size: 10px;
       }
     }
-    @media (max-width: 820px) {
+    @media (max-width: 900px) {
       .fl-wip-banner,
       .fl-badge-cert,
       .fl-tag {
@@ -228,7 +228,7 @@
         gap: 2px !important;
       }
     }
-    @media (max-width: 520px) {
+    @media (max-width: 540px) {
       .fl-brand-text {
         display: none;
       }
