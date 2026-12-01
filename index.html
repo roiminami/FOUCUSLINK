@@ -262,7 +262,7 @@
       <span class="hud-bar block w-2.5 h-[2px] bg-slate-600"></span>
     </a>
     <a href="#creator" data-target="creator" class="hud-dot flex items-center gap-2">
-      <span class="hud-label px-2 py-0.5 bg-[#05070e]/95 border border-[#00f0ff]/40 text-[#00f0ff]">04_36_CERTS</span>
+      <span class="hud-label px-2 py-0.5 bg-[#05070e]/95 border border-[#00f0ff]/40 text-[#00f0ff]">04_CERTS</span>
       <span class="hud-bar block w-2.5 h-[2px] bg-slate-600"></span>
     </a>
     <a href="#community" data-target="community" class="hud-dot flex items-center gap-2">
@@ -291,7 +291,7 @@
         <a href="#services" class="hover:text-[#00f0ff] transition">[01_PORTALS]</a>
         <a href="#method" class="hover:text-[#00f0ff] transition">[02_AP_METHOD]</a>
         <a href="#hsp" class="hover:text-[#00f0ff] transition">[03_HSP_CALC]</a>
-        <a href="#creator" class="hover:text-[#00f0ff] transition">[04_36_CERTS]</a>
+        <a href="#creator" class="hover:text-[#00f0ff] transition">[04_CERTS]</a>
         <a href="#community" class="hover:text-[#00f0ff] transition">[05_NETWORK]</a>
       </nav>
 
@@ -317,13 +317,13 @@
           <div class="lg:col-span-7 space-y-4">
             <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 bg-[#00f0ff]/10 border border-[#00f0ff]/35 font-mono-code text-xs font-bold text-[#00f0ff]">
               <span class="w-2 h-2 bg-[#00f0ff] animate-ping"></span>
-              <span>NON-PROFIT // 36資格突破者による完全無料・公益学習ポータル</span>
+              <span>NON-PROFIT // <span class="auto-cert-total">36</span>資格突破者による完全無料・公益学習ポータル</span>
             </div>
 
             <h1 class="hero-title font-black text-white">
               孤独な学びを、<br />
               <span class="bg-gradient-to-r from-[#00f0ff] via-[#38bdf8] to-[#ff4d8d] bg-clip-text text-transparent">
-                共に進化する力へ。
+                共に進化する力へ
               </span>
             </h1>
 
@@ -343,7 +343,7 @@
             <div class="grid grid-cols-3 gap-3 pt-1 max-w-xl">
               <div class="cyber-card p-3">
                 <div class="font-mono-code text-[10px] text-slate-400">VERIFIED_CERTS</div>
-                <div class="text-xl sm:text-2xl font-black text-white font-mono-code mt-0.5">36<span class="text-xs text-[#00f0ff] ml-1">資格実績</span></div>
+                <div class="text-xl sm:text-2xl font-black text-white font-mono-code mt-0.5"><span class="auto-cert-total">36</span><span class="text-xs text-[#00f0ff] ml-1">資格実績</span></div>
                 <div class="text-[11px] text-slate-400 mt-0.5">独学ノウハウ集約</div>
               </div>
               <div class="cyber-card p-3">
@@ -352,7 +352,7 @@
                 <div class="text-[11px] text-slate-400 mt-0.5">国家資格で+5〜10pt</div>
               </div>
               <div class="cyber-card p-3">
-                <div class="font-mono-code text-[10px] text-slate-400">PUBLIC_GOOD // 公益</div>
+                <div class="font-mono-code text-[10px] text-slate-400">PUBLIC_GOOD</div>
                 <div class="text-xl sm:text-2xl font-black text-white font-mono-code mt-0.5">公益<span class="text-xs text-[#00f0ff] ml-1">完全無料</span></div>
                 <div class="text-[11px] text-slate-400 mt-0.5">広告・課金なし公開</div>
               </div>
@@ -380,7 +380,7 @@
                     FOCUS_SYNC: <span id="live-focus">97.4</span>%
                   </div>
                   <div class="absolute bottom-2 right-2 px-2 py-0.5 bg-[#05070e]/90 border border-[#ff4d8d]/60 font-mono-code text-[10px] font-bold text-[#ff4d8d]">
-                    OPEN_KNOWLEDGE // 公益
+                    OPEN_KNOWLEDGE
                   </div>
                 </div>
 
@@ -462,7 +462,7 @@
               </div>
               <h3 class="text-lg font-black text-white group-hover:text-[#00f0ff] transition mb-2">Minami 資格・技術ログ</h3>
               <p class="text-[13px] text-slate-300 leading-relaxed mb-3">
-                AWS SAP / CKS / RHCE / 宅建士など累計36資格の独学ロードマップ、試験体験記、在日キャリア戦略をすべて無料でアーカイブした知識ベース。
+                AWS SAP / CKS / RHCE / 宅建士など累計<span class="auto-cert-total">36</span>資格の独学ロードマップ、試験体験記、在日キャリア戦略をすべて無料でアーカイブした知識ベース。
               </p>
             </div>
             <div class="flex items-center justify-between pt-3 border-t border-slate-800/90 font-mono-code text-xs font-bold text-[#00f0ff]">
@@ -754,7 +754,7 @@
       </div>
     </section>
 
-    <!-- [版面 4] 运营者・创作者档案（36张证书横向滚动卡片） -->
+    <!-- [版面 4] 运营者・创作者档案（证书自动横向滚动卡片） -->
     <section id="creator" class="section-viewport">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full space-y-5">
         <div class="cyber-ruler">04 ─── SECTOR_04 // CREATOR_ARCHIVE ───</div>
@@ -774,19 +774,19 @@
               <div>
                 <h3 class="text-xl sm:text-2xl font-black text-white">盧 易南（Minami）</h3>
                 <p class="text-sm text-slate-300 mt-1 leading-relaxed">
-                  2017年に来日し、日本語学校・高崎経済大学を経て日本の大手IT企業へ就職。働きながら立教大学大学院ビジネスデザイン研究科で学びつつ、3年間で<strong class="text-[#00f0ff]">累計36資格（公的・国家資格5種）</strong>を取得。独学ノウハウを「誰でも無料で使える公益資産」として発信中。
+                  2017年に来日し、日本語学校・高崎経済大学を経て日本の大手IT企業へ就職。働きながら立教大学大学院ビジネスデザイン研究科で学びつつ、3年間で<strong class="text-[#00f0ff]">累計<span class="auto-cert-total">36</span>資格（国家資格）</strong>を取得。独学ノウハウを「誰でも無料で使える公益資産」として発信中。
                 </p>
               </div>
             </div>
 
             <div class="flex gap-3 shrink-0">
               <div class="bg-[#05070e] border border-[#00f0ff]/40 px-4 py-2.5 text-center">
-                <div class="text-xl font-black font-mono-code text-[#00f0ff]">36</div>
+                <div id="creator-total-certs" class="text-xl font-black font-mono-code text-[#00f0ff]">36</div>
                 <div class="text-[10px] font-mono-code text-slate-400">TOTAL_CERTS</div>
               </div>
               <div class="bg-[#05070e] border border-[#ff4d8d]/45 px-4 py-2.5 text-center">
-                <div class="text-xl font-black font-mono-code text-[#ff4d8d]">05</div>
-                <div class="text-[10px] font-mono-code text-slate-400">NATIONAL_ID</div>
+                <div id="creator-national-certs" class="text-xl font-black font-mono-code text-[#ff4d8d]">05</div>
+                <div class="text-[10px] font-mono-code text-slate-400">国家資格</div>
               </div>
             </div>
           </div>
@@ -798,20 +798,20 @@
               </span>
               <div class="flex flex-wrap gap-1.5" id="cert-filters">
                 <button type="button" data-cat="all" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#00f0ff] text-[#05070e] transition">ALL</button>
-                <button type="button" data-cat="national" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#05070e] border border-slate-700 text-slate-300 hover:border-[#00f0ff] transition">🏅 国家・公的資格</button>
+                <button type="button" data-cat="national" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#05070e] border border-slate-700 text-slate-300 hover:border-[#00f0ff] transition">🏅 国家資格</button>
                 <button type="button" data-cat="cloud" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#05070e] border border-slate-700 text-slate-300 hover:border-[#00f0ff] transition">☁️ Cloud / K8s</button>
                 <button type="button" data-cat="infra" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#05070e] border border-slate-700 text-slate-300 hover:border-[#00f0ff] transition">🖥️ Infra / Linux</button>
                 <button type="button" data-cat="ai" class="cert-filter-btn px-3 py-1 font-mono-code text-xs font-bold bg-[#05070e] border border-slate-700 text-slate-300 hover:border-[#00f0ff] transition">🤖 AI / Dev / Mgmt</button>
               </div>
             </div>
 
-            <!-- 横向滚动证书轨道 -->
-            <div class="relative flex items-center gap-2">
+            <!-- 横向自动滚动证书轨道 -->
+            <div id="cert-carousel-wrapper" class="relative flex items-center gap-2">
               <button type="button" onclick="scrollCertTrack(-1)" aria-label="Scroll left"
                       class="hidden sm:flex w-8 h-8 shrink-0 items-center justify-center bg-[#05070e] border border-[#00f0ff]/40 text-[#00f0ff] font-mono-code text-xs hover:bg-[#00f0ff]/15 transition">
                 ◀
               </button>
-              <div id="cert-track" class="flex-1 flex gap-3.5 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth"></div>
+              <div id="cert-track" class="flex-1 flex gap-3.5 overflow-x-auto pb-2 snap-x snap-mandatory"></div>
               <button type="button" onclick="scrollCertTrack(1)" aria-label="Scroll right"
                       class="hidden sm:flex w-8 h-8 shrink-0 items-center justify-center bg-[#05070e] border border-[#00f0ff]/40 text-[#00f0ff] font-mono-code text-xs hover:bg-[#00f0ff]/15 transition">
                 ▶
@@ -880,7 +880,7 @@
   <script src="focuslink-bar.js"></script>
 
   <script>
-    // 1. 36 份证书完整数据源（FOUCUSLINK/img/certification）
+    // 1. 证书完整数据源（自动统计数量、星级渲染与自动横向滚动）
     const CERT_BASE_URL = "./img/certification/";
 
     const certFiles = [
@@ -922,7 +922,45 @@
       { file: "036_FP技能士3級_難易度1星_学習30h_取得日2026-02-17.jpg", title: "FP技能士3級", cat: "national", nat: true }
     ];
 
+    const TOTAL_CERT_COUNT = certFiles.length;
+    const NATIONAL_CERT_COUNT = certFiles.filter(c => c.cat === "national").length;
+
+    function syncAutoCertStats() {
+      document.querySelectorAll(".auto-cert-total").forEach(el => {
+        el.textContent = TOTAL_CERT_COUNT;
+      });
+      const totalEl = document.getElementById("creator-total-certs");
+      if (totalEl) totalEl.textContent = TOTAL_CERT_COUNT;
+
+      const natEl = document.getElementById("creator-national-certs");
+      if (natEl) natEl.textContent = String(NATIONAL_CERT_COUNT).padStart(2, "0");
+    }
+    syncAutoCertStats();
+
+    function formatStarRating(rawLevel) {
+      if (!rawLevel || rawLevel.includes("不明") || rawLevel === "未記録") {
+        return `<span class="text-slate-500">未記録</span>`;
+      }
+      const match = rawLevel.match(/(\d)/);
+      if (!match) return `<span class="text-slate-400">${rawLevel}</span>`;
+      const stars = Math.min(5, Math.max(0, Number(match[1])));
+      const filled = "★".repeat(stars);
+      const empty = "☆".repeat(5 - stars);
+      return `<span class="text-amber-400 tracking-tighter" aria-label="${stars}星">${filled}<span class="text-slate-600">${empty}</span></span>`;
+    }
+
+    function formatStarPlain(rawLevel) {
+      if (!rawLevel || rawLevel.includes("不明") || rawLevel === "未記録") {
+        return "未記録";
+      }
+      const match = rawLevel.match(/(\d)/);
+      if (!match) return rawLevel;
+      const stars = Math.min(5, Math.max(0, Number(match[1])));
+      return "★".repeat(stars) + "☆".repeat(5 - stars);
+    }
+
     const certTrackEl = document.getElementById("cert-track");
+    const certCarouselWrapper = document.getElementById("cert-carousel-wrapper");
     const certCountEl = document.getElementById("cert-count");
     const certFilterBtns = document.querySelectorAll(".cert-filter-btn");
 
@@ -931,10 +969,13 @@
       const parts = stem.split("_");
       const code = parts[0] || "";
       const clean = (val) => (!val || val.includes("不明")) ? "未記録" : val;
+      const rawLevel = clean(parts[2]);
       return {
         code,
         title: item.title,
-        level: clean(parts[2]),
+        rawLevel,
+        levelHtml: formatStarRating(rawLevel),
+        levelText: formatStarPlain(rawLevel),
         hours: clean(parts[3]?.replace(/^学習/, "")),
         date: clean(parts[4]?.replace(/^取得日/, "")),
         src: CERT_BASE_URL + encodeURIComponent(item.file)
@@ -966,8 +1007,8 @@
           </div>
           <div class="space-y-1">
             <div class="font-bold text-xs text-white line-clamp-1">${m.title}</div>
-            <div class="flex items-center justify-between font-mono-code text-[10px] text-slate-400">
-              <span>${m.level}</span>
+            <div class="flex items-center justify-between font-mono-code text-[11px] text-slate-400">
+              <span>${m.levelHtml}</span>
               <span>${m.hours}</span>
             </div>
             <div class="font-mono-code text-[10px] text-slate-500">${m.date}</div>
@@ -984,8 +1025,40 @@
       certTrackEl.scrollLeft = 0;
     }
 
+    let autoScrollPaused = false;
+    let autoScrollTimer = null;
+
+    function startAutoScroll() {
+      if (autoScrollTimer) clearInterval(autoScrollTimer);
+      autoScrollTimer = setInterval(() => {
+        if (autoScrollPaused) return;
+        const maxScroll = certTrackEl.scrollWidth - certTrackEl.clientWidth;
+        if (maxScroll <= 0) return;
+        if (certTrackEl.scrollLeft >= maxScroll - 2) {
+          certTrackEl.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+          certTrackEl.scrollLeft += 1.2;
+        }
+      }, 24);
+    }
+
+    certCarouselWrapper.addEventListener("mouseenter", () => {
+      autoScrollPaused = true;
+    });
+    certCarouselWrapper.addEventListener("mouseleave", () => {
+      autoScrollPaused = false;
+    });
+    certTrackEl.addEventListener("touchstart", () => {
+      autoScrollPaused = true;
+    }, { passive: true });
+    certTrackEl.addEventListener("touchend", () => {
+      setTimeout(() => { autoScrollPaused = false; }, 1200);
+    });
+
     function scrollCertTrack(dir) {
+      autoScrollPaused = true;
       certTrackEl.scrollBy({ left: dir * 320, behavior: "smooth" });
+      setTimeout(() => { autoScrollPaused = false; }, 1800);
     }
 
     certFilterBtns.forEach(btn => {
@@ -1001,6 +1074,7 @@
     });
 
     renderCertTrack("all");
+    startAutoScroll();
 
     // 2. 高度専門職（1号ロ）积分计算器
     const hspIds = [
@@ -1189,7 +1263,7 @@
       img.classList.remove("hidden");
       img.onerror = () => img.classList.add("hidden");
       document.getElementById("wip-desc").textContent =
-        `${m.level}  ·  学習時間 ${m.hours}  ·  取得日 ${m.date}`;
+        `難易度 ${m.levelText}  ·  学習時間 ${m.hours}  ·  取得日 ${m.date}`;
       const modal = document.getElementById("wip-modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
